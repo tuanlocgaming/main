@@ -1,1 +1,774 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tuanlocmod</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #171717;
+    overflow-x: hidden;
+}
+
+/* LOADING */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .5s, visibility .5s;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1685ff;
+    margin-bottom: 20px;
+}
+
+.loader-ring {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #dcecff;
+    border-top-color: #1685ff;
+    border-radius: 50%;
+    animation: spin 3s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#progress {
+    color: #1685ff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* CLOCK */
+.clock {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 100;
+    background: white;
+    border: 1px solid #1685ff;
+    color: #1685ff;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 13px;
+    box-shadow: 0 3px 12px #1685ff18;
+}
+
+/* MAIN */
+#main {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .7s;
+}
+
+#main.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.container {
+    width: 92%;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* PROFILE */
+.hero {
+    text-align: center;
+    padding: 85px 15px 20px;
+}
+
+.avatar-wrap {
+    width: 210px;
+    height: 210px;
+    margin: 0 auto 24px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+/* KHUNG PHA LÊ */
+.avatar-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    filter: drop-shadow(0 0 9px #1685ff70);
+}
+
+.avatar-frame .outer {
+    fill: none;
+    stroke: #1685ff;
+    stroke-width: 3;
+}
+
+.avatar-frame .inner {
+    fill: none;
+    stroke: #8bd5ff;
+    stroke-width: 2;
+}
+
+.avatar-frame .ornament {
+    fill: #1685ff;
+    stroke: #8bd5ff;
+    stroke-width: 1.5;
+}
+
+/* AVATAR */
+.avatar {
+    position: relative;
+    z-index: 2;
+    width: 142px;
+    height: 142px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 0 18px #1685ff70;
+}
+
+/* KHĂN QUÀNG ĐEN */
+.scarf {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 24px;
+    width: 150px;
+    height: 105px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.scarf-neck {
+    position: absolute;
+    width: 105px;
+    height: 19px;
+    left: 22px;
+    top: 12px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #050505, #292929, #080808);
+    border: 1px solid #1685ff;
+    box-shadow: 0 2px 9px #1685ff70;
+}
+
+.scarf-tail {
+    position: absolute;
+    top: 23px;
+    width: 27px;
+    height: 78px;
+    border-radius: 4px 4px 12px 12px;
+    background: linear-gradient(90deg, #050505, #292929, #080808);
+    border: 1px solid #1685ff;
+    box-shadow: 0 3px 9px #1685ff60;
+    transform-origin: top center;
+}
+
+.scarf-tail-left {
+    left: 45px;
+    transform: rotate(12deg);
+    animation: scarfLeft 2.8s ease-in-out infinite;
+}
+
+.scarf-tail-right {
+    left: 78px;
+    height: 68px;
+    transform: rotate(-15deg);
+    animation: scarfRight 2.5s ease-in-out infinite;
+}
+
+@keyframes scarfLeft {
+    0%, 100% { transform: rotate(12deg); }
+    50% { transform: rotate(23deg); }
+}
+
+@keyframes scarfRight {
+    0%, 100% { transform: rotate(-15deg); }
+    50% { transform: rotate(-25deg); }
+}
+
+/* USERNAME */
+.username {
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.verified {
+    display: inline-flex;
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.verified svg {
+    width: 100%;
+    height: 100%;
+}
+
+.verified-badge-shape {
+    fill: #1685ff;
+}
+
+.verified-badge-check {
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hero h1 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 5px 0 15px;
+}
+
+.intro {
+    color: #666;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.typing {
+    color: #1685ff;
+    font-weight: bold;
+    min-height: 25px;
+    margin-top: 12px;
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 650px;
+    margin: 28px auto 45px;
+}
+
+.stat {
+    padding: 20px 8px;
+    border: 1px solid #e5efff;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 4px 15px #00000008;
+    text-align: center;
+}
+
+.stat h2 {
+    font-size: clamp(18px, 4vw, 25px);
+    color: #1685ff;
+    margin-bottom: 7px;
+}
+
+.stat p {
+    font-size: 12px;
+    color: #777;
+}
+
+/* GAME */
+.section-title {
+    font-size: 25px;
+    margin: 35px 0 18px;
+    font-weight: 800;
+}
+
+.section-title span {
+    color: #1685ff;
+}
+
+.game-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.game-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #eaeaea;
+    border-radius: 17px;
+    padding: 13px;
+    box-shadow: 0 4px 15px #00000008;
+    background: white;
+}
+
+.game-card img {
+    width: 85px;
+    height: 85px;
+    border-radius: 13px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.game-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.game-info h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.game-info p {
+    color: #888;
+    font-size: 13px;
+}
+
+.game-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 17px;
+    border: none;
+    border-radius: 9px;
+    background: #1685ff;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.game-button:disabled {
+    background: #b7d7fa;
+    cursor: not-allowed;
+}
+
+/* ABOUT */
+.about {
+    margin-top: 40px;
+    padding: 22px;
+    border: 1px solid #eaeaea;
+    border-radius: 16px;
+    line-height: 1.8;
+    color: #666;
+}
+
+.about h2 {
+    color: #171717;
+    margin-bottom: 10px;
+}
+
+/* DISCORD */
+.discord {
+    margin: 25px 0;
+    padding: 25px;
+    border-radius: 16px;
+    background: #f4f9ff;
+    text-align: center;
+}
+
+.discord h2 {
+    margin-bottom: 10px;
+}
+
+.discord p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.discord a {
+    display: inline-block;
+    text-decoration: none;
+    background: #1685ff;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    margin-top: 25px;
+    border-top: 1px solid #eee;
+    color: #888;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer strong {
+    color: #1685ff;
+}
+
+/* MODAL */
+#notice {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: #0008;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.notice-box {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+}
+
+.notice-box p {
+    color: #777;
+    margin: 12px 0 18px;
+}
+
+/* MOBILE */
+@media(max-width: 480px) {
+    .hero {
+        padding-top: 90px;
+    }
+
+    .avatar-wrap {
+        width: 190px;
+        height: 190px;
+    }
+
+    .avatar {
+        width: 130px;
+        height: 130px;
+    }
+
+    .username {
+        font-size: 30px;
+    }
+
+    .game-card img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .game-info h3 {
+        font-size: 14px;
+    }
+
+    .game-button {
+        padding: 8px 12px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loader">
+    <img src="./avatar.webp" class="loader-avatar" alt="Avatar">
+    <div class="loader-ring"></div>
+    <div id="progress">0%</div>
+    <p style="margin-top:8px;color:#888;font-size:13px;">
+        Loading tuanlocmod...
+    </p>
+</div>
+
+<div class="clock" id="clock">00:00:00</div>
+
+<div id="main">
+<div class="container">
+
+    <!-- PROFILE -->
+    <header class="hero">
+
+        <div class="avatar-wrap">
+
+            <svg class="avatar-frame" viewBox="0 0 210 210">
+                <defs>
+                    <linearGradient id="blueFrame" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#b8edff"/>
+                        <stop offset="45%" stop-color="#1685ff"/>
+                        <stop offset="100%" stop-color="#0750c9"/>
+                    </linearGradient>
+                </defs>
+
+                <circle class="outer" cx="105" cy="105" r="88"
+                    stroke="url(#blueFrame)"/>
+                <circle class="inner" cx="105" cy="105" r="82"/>
+
+                <path class="ornament" d="M105 2 L119 27 L105 43 L91 27 Z"/>
+                <path class="ornament" d="M105 208 L119 183 L105 167 L91 183 Z"/>
+                <path class="ornament" d="M2 105 L27 91 L43 105 L27 119 Z"/>
+                <path class="ornament" d="M208 105 L183 91 L167 105 L183 119 Z"/>
+                <path class="ornament" d="M37 37 L59 43 L43 59 Z"/>
+                <path class="ornament" d="M173 37 L151 43 L167 59 Z"/>
+                <path class="ornament" d="M37 173 L59 167 L43 151 Z"/>
+                <path class="ornament" d="M173 173 L151 167 L167 151 Z"/>
+
+                <circle cx="105" cy="105" r="76"
+                    fill="none" stroke="#1685ff"
+                    stroke-width="1.5" opacity=".7"/>
+            </svg>
+
+            <img src="./avatar.webp" class="avatar" alt="Avatar tuanlocmod">
+
+            <div class="scarf">
+                <div class="scarf-neck"></div>
+                <div class="scarf-tail scarf-tail-left"></div>
+                <div class="scarf-tail scarf-tail-right"></div>
+            </div>
+
+        </div>
+
+        <div class="username">
+            tuanlocmod
+            <span class="verified">
+                <svg viewBox="0 0 32 32">
+                    <path class="verified-badge-shape"
+                        d="M16 1.8l3.1 2.1 3.8-.2 1.8 3.4 3.4 1.8-.2 3.8L30 16l-2.1 3.3.2 3.8-3.4 1.8-1.8 3.4-3.8-.2L16 30.2l-3.1-2.1-3.8.2-1.8-3.4-3.4-1.8.2-3.8L2 16l2.1-3.3-.2-3.8 3.4-1.8 1.8-3.4 3.8.2L16 1.8z"/>
+                    <path class="verified-badge-check"
+                        d="M10.4 16.2l3.5 3.5 7.8-8"/>
+                </svg>
+            </span>
+        </div>
+
+        <h1>Xuan Khanh</h1>
+
+        <p class="intro">
+            Welcome to my website!<br>
+            Developer and Modder.
+        </p>
+
+        <div class="typing" id="typing"></div>
+
+    </header>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat">
+            <h2>345.9K+</h2>
+            <p>Lượt tải</p>
+        </div>
+
+        <div class="stat">
+            <h2>167K+</h2>
+            <p>Lượt truy cập</p>
+        </div>
+
+        <div class="stat">
+            <h2>2026</h2>
+            <p>Cập nhật</p>
+        </div>
+    </section>
+
+    <!-- GAMES -->
+    <section>
+        <h2 class="section-title"><span>✦</span> Games & Apps</h2>
+
+        <div class="game-list">
+
+            <div class="game-card">
+                <img src="./roblox.png" alt="Roblox">
+                <div class="game-info">
+                    <h3>DELTA</h3>
+                    <p>Ứng dụng iOS</p>
+                    <button class="game-button" onclick="showNotice()">
+                        Xem thông tin
+                    </button>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="./lq%20ios%20.png" alt="Liên Quân">
+                <div class="game-info">
+                    <h3>AVO ESP</h3>
+                    <p>Đang cập nhật</p>
+                    <button class="game-button" disabled>Đang cập nhật</button>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="./lq%20ios%20.png" alt="Liên Quân">
+                <div class="game-info">
+                    <h3>LIÊN QUÂN MOD</h3>
+                    <p>Đang cập nhật</p>
+                    <button class="game-button" disabled>Đang cập nhật</button>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="./lq%20ios%20.png" alt="Liên Quân">
+                <div class="game-info">
+                    <h3>AOV CHEAT</h3>
+                    <p>Đang cập nhật</p>
+                    <button class="game-button" disabled>Đang cập nhật</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <h2>Giới thiệu</h2>
+        Chào mừng bạn đến với tuanlocmod!
+        Đây là website chia sẻ các dự án và ứng dụng.
+        Cảm ơn bạn đã ghé thăm và ủng hộ website.
+    </section>
+
+    <!-- DISCORD -->
+    <section class="discord">
+        <h2>Discord Community</h2>
+        <p>Tham gia cộng đồng tuanlocmod nhé!</p>
+        <a href="https://discord.gg/HuQj36hxhE"
+           target="_blank" rel="noopener">
+            Tham gia Discord
+        </a>
+    </section>
+
+</div>
+
+<footer>
+    <strong>tuanloc MOD</strong><br>
+    Developer và Modder.<br>
+    Top 1 Hacker Phổ Yên =))<br>
+    © 2026 tuanloc MOD. Made with ❤️ in Việt Nam
+</footer>
+</div>
+
+<!-- NOTICE -->
+<div id="notice">
+    <div class="notice-box">
+        <h3>Thông báo</h3>
+        <p>Thông tin đang được cập nhật. Vui lòng quay lại sau nhé!</p>
+        <button class="game-button" onclick="closeNotice()">Đóng</button>
+    </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+
+<script>
+/* LOADING 3 GIÂY */
+let progress = 0;
+const progressText = document.getElementById("progress");
+
+const loadingTimer = setInterval(() => {
+    progress++;
+    progressText.textContent = progress + "%";
+
+    if (progress >= 100) {
+        clearInterval(loadingTimer);
+
+        setTimeout(() => {
+            document.getElementById("loader").classList.add("hide");
+            document.getElementById("main").classList.add("show");
+        }, 150);
+    }
+}, 30);
+
+/* CLOCK */
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString("vi-VN");
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* TYPING */
+const messages = [
+    "Welcome to Web",
+    "I am Xuan Khanh",
+    "Top 1 Phổ Yên :))",
+    "tuanlocmod",
+    "Welcome to my website",
+    "Scroll down to explore 👇"
+];
+
+let messageIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const element = document.getElementById("typing");
+    const current = messages[messageIndex];
+
+    if (!deleting) {
+        element.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === current.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1300);
+            return;
+        }
+    } else {
+        element.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            messageIndex = (messageIndex + 1) % messages.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 45 : 85);
+}
+
+/* NOTICE */
+function showNotice() {
+    document.getElementById("notice").style.display = "flex";
+}
+
+function closeNotice() {
+    document.getElementById("notice").style.display = "none";
+}
+
+typeEffect();
+
+/* MUSIC */
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.35;
+
+function startMusic() {
+    bgMusic.play().catch(() => {});
+    document.removeEventListener("pointerdown", startMusic);
+    document.removeEventListener("keydown", startMusic);
+}
+
+document.addEventListener("pointerdown", startMusic);
+document.addEventListener("keydown", startMusic);
+</script>
+
+</body>
+</html>
