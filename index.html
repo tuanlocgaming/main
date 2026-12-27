@@ -1,774 +1,778 @@
-
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
 <title>tuanlocmod</title>
+
+<link rel="icon" type="image/webp" href="./avatar.webp">
+<link rel="shortcut icon" href="./avatar.webp">
+<link rel="apple-touch-icon" href="./avatar.webp">
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #fff;
-    color: #171717;
-    overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
 }
 
 /* LOADING */
-#loader {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: opacity .5s, visibility .5s;
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity .6s, visibility .6s;
 }
 
-#loader.hide {
-    opacity: 0;
-    visibility: hidden;
+#loading.hide {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .loader-avatar {
-    width: 105px;
-    height: 105px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #1685ff;
-    margin-bottom: 20px;
+  width: 105px;
+  height: 105px;
+  border: 3px solid #111;
+  border-radius: 50%;
+  padding: 5px;
+  margin-bottom: 25px;
+  animation: spin 3s linear infinite;
 }
 
-.loader-ring {
-    width: 38px;
-    height: 38px;
-    border: 4px solid #dcecff;
-    border-top-color: #1685ff;
-    border-radius: 50%;
-    animation: spin 3s linear infinite;
-    margin-bottom: 12px;
+.loader-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+  to { transform: rotate(360deg); }
 }
 
-#progress {
-    color: #1685ff;
-    font-size: 18px;
-    font-weight: bold;
+.loading-title {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
 }
 
-/* CLOCK */
-.clock {
-    position: fixed;
-    top: 15px;
-    left: 15px;
-    z-index: 100;
-    background: white;
-    border: 1px solid #1685ff;
-    color: #1685ff;
-    border-radius: 20px;
-    padding: 8px 13px;
-    font-size: 13px;
-    box-shadow: 0 3px 12px #1685ff18;
+.loading-track {
+  width: 230px;
+  height: 8px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  width: 0%;
+  height: 100%;
+  background: #1685ff;
+  border-radius: 20px;
+}
+
+#loading-percent {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.loading-caption {
+  color: #777;
+  font-size: 12px;
+  margin-top: 8px;
 }
 
 /* MAIN */
 #main {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .7s;
+  display: none;
+  min-height: 100vh;
+  animation: appear .8s ease;
 }
 
 #main.show {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
     opacity: 1;
-    visibility: visible;
+    transform: translateY(0);
+  }
 }
 
 .container {
-    width: 92%;
-    max-width: 950px;
-    margin: auto;
+  width: min(1100px, 92%);
+  margin: auto;
 }
 
-/* PROFILE */
-.hero {
-    text-align: center;
-    padding: 85px 15px 20px;
+/* CLOCK */
+.clock {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  background: white;
+  color: #111;
+  border: 2px solid #111;
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 3px 12px #00000012;
 }
 
-.avatar-wrap {
-    width: 210px;
-    height: 210px;
-    margin: 0 auto 24px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    isolation: isolate;
+/* HEADER */
+header {
+  padding: 85px 0 35px;
+  text-align: center;
 }
 
-/* KHUNG PHA LÊ */
 .avatar-frame {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    filter: drop-shadow(0 0 9px #1685ff70);
+  width: 170px;
+  height: 170px;
+  border: 4px solid #111;
+  border-radius: 50%;
+  padding: 7px;
+  margin: 0 auto 22px;
+  background: white;
+  box-shadow: 0 8px 25px #00000019;
 }
 
-.avatar-frame .outer {
-    fill: none;
-    stroke: #1685ff;
-    stroke-width: 3;
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
-.avatar-frame .inner {
-    fill: none;
-    stroke: #8bd5ff;
-    stroke-width: 2;
-}
-
-.avatar-frame .ornament {
-    fill: #1685ff;
-    stroke: #8bd5ff;
-    stroke-width: 1.5;
-}
-
-/* AVATAR */
-.avatar {
-    position: relative;
-    z-index: 2;
-    width: 142px;
-    height: 142px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid white;
-    box-shadow: 0 0 18px #1685ff70;
-}
-
-/* KHĂN QUÀNG ĐEN */
-.scarf {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    bottom: 24px;
-    width: 150px;
-    height: 105px;
-    transform: translateX(-50%);
-    pointer-events: none;
-}
-
-.scarf-neck {
-    position: absolute;
-    width: 105px;
-    height: 19px;
-    left: 22px;
-    top: 12px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #050505, #292929, #080808);
-    border: 1px solid #1685ff;
-    box-shadow: 0 2px 9px #1685ff70;
-}
-
-.scarf-tail {
-    position: absolute;
-    top: 23px;
-    width: 27px;
-    height: 78px;
-    border-radius: 4px 4px 12px 12px;
-    background: linear-gradient(90deg, #050505, #292929, #080808);
-    border: 1px solid #1685ff;
-    box-shadow: 0 3px 9px #1685ff60;
-    transform-origin: top center;
-}
-
-.scarf-tail-left {
-    left: 45px;
-    transform: rotate(12deg);
-    animation: scarfLeft 2.8s ease-in-out infinite;
-}
-
-.scarf-tail-right {
-    left: 78px;
-    height: 68px;
-    transform: rotate(-15deg);
-    animation: scarfRight 2.5s ease-in-out infinite;
-}
-
-@keyframes scarfLeft {
-    0%, 100% { transform: rotate(12deg); }
-    50% { transform: rotate(23deg); }
-}
-
-@keyframes scarfRight {
-    0%, 100% { transform: rotate(-15deg); }
-    50% { transform: rotate(-25deg); }
-}
-
-/* USERNAME */
-.username {
-    font-size: 34px;
-    font-weight: 900;
-    margin-bottom: 5px;
-    color: #111;
+.site-name {
+  font-size: clamp(30px, 6vw, 48px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
 }
 
 .verified {
-    display: inline-flex;
-    width: 25px;
-    height: 25px;
-    vertical-align: middle;
-    margin-left: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #1685ff;
+  color: white;
+  font-size: 12px;
+  vertical-align: middle;
 }
 
-.verified svg {
-    width: 100%;
-    height: 100%;
+.typing-area {
+  min-height: 35px;
+  margin: 12px auto;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111;
 }
 
-.verified-badge-shape {
-    fill: #1685ff;
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  background: #111;
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: blink .7s infinite;
 }
 
-.verified-badge-check {
-    fill: none;
-    stroke: white;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
-.hero h1 {
-    font-size: 21px;
-    font-weight: 700;
-    margin: 5px 0 15px;
+.scroll-hint {
+  margin-top: 25px;
+  color: #666;
+  font-size: 14px;
+  animation: float 1.8s ease-in-out infinite;
 }
 
-.intro {
-    color: #666;
-    line-height: 1.7;
-    font-size: 15px;
-}
-
-.typing {
-    color: #1685ff;
-    font-weight: bold;
-    min-height: 25px;
-    margin-top: 12px;
+@keyframes float {
+  50% { transform: translateY(6px); }
 }
 
 /* STATS */
 .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    max-width: 650px;
-    margin: 28px auto 45px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 30px 0 55px;
 }
 
 .stat {
-    padding: 20px 8px;
-    border: 1px solid #e5efff;
-    border-radius: 15px;
-    background: white;
-    box-shadow: 0 4px 15px #00000008;
-    text-align: center;
+  text-align: center;
+  padding: 23px 10px;
+  border: 1px solid #e8e8e8;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 4px 18px #0000000a;
 }
 
-.stat h2 {
-    font-size: clamp(18px, 4vw, 25px);
-    color: #1685ff;
-    margin-bottom: 7px;
+.stat-number {
+  font-size: clamp(21px, 4vw, 29px);
+  font-weight: 900;
+  color: #1685ff;
 }
 
-.stat p {
-    font-size: 12px;
-    color: #777;
+.stat-label {
+  font-size: 13px;
+  color: #777;
+  margin-top: 7px;
 }
 
-/* GAME */
+/* SECTIONS */
+section {
+  padding: 25px 0 55px;
+}
+
 .section-title {
-    font-size: 25px;
-    margin: 35px 0 18px;
-    font-weight: 800;
+  font-size: 27px;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 10px;
 }
 
-.section-title span {
-    color: #1685ff;
+.section-description {
+  color: #777;
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 30px;
 }
 
-.game-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+/* PROJECT CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 
-.game-card {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    border: 1px solid #eaeaea;
-    border-radius: 17px;
-    padding: 13px;
-    box-shadow: 0 4px 15px #00000008;
-    background: white;
+.card {
+  border: 1px solid #e7e7e7;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  background: white;
+  box-shadow: 0 5px 20px #0000000b;
+  transition: transform .25s, box-shadow .25s;
 }
 
-.game-card img {
-    width: 85px;
-    height: 85px;
-    border-radius: 13px;
-    object-fit: cover;
-    flex-shrink: 0;
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px #00000017;
 }
 
-.game-info {
-    flex: 1;
-    min-width: 0;
+.card img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 17px;
+  margin-bottom: 17px;
 }
 
-.game-info h3 {
-    font-size: 17px;
-    margin-bottom: 7px;
+.card h3 {
+  font-size: 21px;
+  font-weight: 900;
+  margin-bottom: 9px;
 }
 
-.game-info p {
-    color: #888;
-    font-size: 13px;
+.card p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 19px;
 }
 
-.game-button {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 9px 17px;
-    border: none;
-    border-radius: 9px;
-    background: #1685ff;
-    color: white;
-    font-weight: bold;
-    font-size: 12px;
-    cursor: pointer;
+.btn {
+  display: inline-block;
+  background: #1685ff;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background .2s, transform .2s;
 }
 
-.game-button:disabled {
-    background: #b7d7fa;
-    cursor: not-allowed;
+.btn:hover {
+  background: #006de0;
+  transform: scale(1.04);
+}
+
+.btn.disabled {
+  background: #999;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* ABOUT */
-.about {
-    margin-top: 40px;
-    padding: 22px;
-    border: 1px solid #eaeaea;
-    border-radius: 16px;
-    line-height: 1.8;
-    color: #666;
+.about-box {
+  border: 1px solid #e8e8e8;
+  border-radius: 18px;
+  padding: 28px;
+  text-align: center;
+  line-height: 1.8;
+  color: #555;
+  box-shadow: 0 5px 20px #00000009;
 }
 
-.about h2 {
-    color: #171717;
-    margin-bottom: 10px;
+/* CONTACT */
+.contact-box {
+  text-align: center;
+  border: 1px solid #e8e8e8;
+  border-radius: 18px;
+  padding: 28px;
 }
 
-/* DISCORD */
-.discord {
-    margin: 25px 0;
-    padding: 25px;
-    border-radius: 16px;
-    background: #f4f9ff;
-    text-align: center;
+.discord-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 24px;
+  color: white;
+  background: #5865f2;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
 }
 
-.discord h2 {
-    margin-bottom: 10px;
-}
-
-.discord p {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.discord a {
-    display: inline-block;
-    text-decoration: none;
-    background: #1685ff;
-    color: white;
-    padding: 11px 22px;
-    border-radius: 10px;
-    font-weight: bold;
+.discord-link:hover {
+  background: #4752c4;
 }
 
 /* FOOTER */
 footer {
-    text-align: center;
-    padding: 30px 10px;
-    margin-top: 25px;
-    border-top: 1px solid #eee;
-    color: #888;
-    font-size: 13px;
-    line-height: 2;
+  margin-top: 35px;
+  padding: 30px 15px;
+  text-align: center;
+  background: #f8f8f8;
+  color: #666;
+  font-size: 13px;
+  line-height: 2;
 }
 
 footer strong {
-    color: #1685ff;
-}
-
-/* MODAL */
-#notice {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    background: #0008;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.notice-box {
-    background: white;
-    padding: 25px;
-    border-radius: 17px;
-    text-align: center;
-    max-width: 320px;
-    width: 100%;
-}
-
-.notice-box p {
-    color: #777;
-    margin: 12px 0 18px;
+  color: #111;
+  font-size: 17px;
 }
 
 /* MOBILE */
-@media(max-width: 480px) {
-    .hero {
-        padding-top: 90px;
-    }
+@media (max-width: 650px) {
+  header {
+    padding-top: 90px;
+  }
 
-    .avatar-wrap {
-        width: 190px;
-        height: 190px;
-    }
+  .avatar-frame {
+    width: 145px;
+    height: 145px;
+  }
 
-    .avatar {
-        width: 130px;
-        height: 130px;
-    }
+  .stats {
+    gap: 8px;
+  }
 
-    .username {
-        font-size: 30px;
-    }
+  .stat {
+    padding: 17px 5px;
+  }
 
-    .game-card img {
-        width: 72px;
-        height: 72px;
-    }
+  .stat-label {
+    font-size: 11px;
+  }
 
-    .game-info h3 {
-        font-size: 14px;
-    }
+  .cards {
+    grid-template-columns: 1fr;
+  }
 
-    .game-button {
-        padding: 8px 12px;
-    }
+  .card {
+    padding: 23px;
+  }
 
-    .stats {
-        gap: 7px;
-    }
+  .clock {
+    top: 10px;
+    left: 10px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOADING -->
-<div id="loader">
-    <img src="./avatar.webp" class="loader-avatar" alt="Avatar">
-    <div class="loader-ring"></div>
-    <div id="progress">0%</div>
-    <p style="margin-top:8px;color:#888;font-size:13px;">
-        Loading tuanlocmod...
-    </p>
+<!-- LOADING SCREEN -->
+<div id="loading">
+  <div class="loader-avatar">
+    <img src="./avatar.webp" alt="Avatar">
+  </div>
+
+  <div class="loading-title">TUANLOCMOD</div>
+
+  <div class="loading-track">
+    <div class="loading-progress" id="loading-progress"></div>
+  </div>
+
+  <div id="loading-percent">0%</div>
+  <div class="loading-caption">Please wait...</div>
 </div>
 
-<div class="clock" id="clock">00:00:00</div>
-
+<!-- WEBSITE -->
 <div id="main">
-<div class="container">
 
-    <!-- PROFILE -->
-    <header class="hero">
+  <div class="clock" id="clock">00:00:00</div>
 
-        <div class="avatar-wrap">
+  <div class="container">
 
-            <svg class="avatar-frame" viewBox="0 0 210 210">
-                <defs>
-                    <linearGradient id="blueFrame" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#b8edff"/>
-                        <stop offset="45%" stop-color="#1685ff"/>
-                        <stop offset="100%" stop-color="#0750c9"/>
-                    </linearGradient>
-                </defs>
+    <!-- HEADER -->
+    <header>
 
-                <circle class="outer" cx="105" cy="105" r="88"
-                    stroke="url(#blueFrame)"/>
-                <circle class="inner" cx="105" cy="105" r="82"/>
+      <div class="avatar-frame">
+        <img src="./avatar.webp" alt="tuanlocmod avatar">
+      </div>
 
-                <path class="ornament" d="M105 2 L119 27 L105 43 L91 27 Z"/>
-                <path class="ornament" d="M105 208 L119 183 L105 167 L91 183 Z"/>
-                <path class="ornament" d="M2 105 L27 91 L43 105 L27 119 Z"/>
-                <path class="ornament" d="M208 105 L183 91 L167 105 L183 119 Z"/>
-                <path class="ornament" d="M37 37 L59 43 L43 59 Z"/>
-                <path class="ornament" d="M173 37 L151 43 L167 59 Z"/>
-                <path class="ornament" d="M37 173 L59 167 L43 151 Z"/>
-                <path class="ornament" d="M173 173 L151 167 L167 151 Z"/>
+      <h1 class="site-name">
+        tuanlocmod
+        <span class="verified">✓</span>
+      </h1>
 
-                <circle cx="105" cy="105" r="76"
-                    fill="none" stroke="#1685ff"
-                    stroke-width="1.5" opacity=".7"/>
-            </svg>
+      <div class="typing-area">
+        <span id="typing-text"></span><span class="cursor"></span>
+      </div>
 
-            <img src="./avatar.webp" class="avatar" alt="Avatar tuanlocmod">
-
-            <div class="scarf">
-                <div class="scarf-neck"></div>
-                <div class="scarf-tail scarf-tail-left"></div>
-                <div class="scarf-tail scarf-tail-right"></div>
-            </div>
-
-        </div>
-
-        <div class="username">
-            tuanlocmod
-            <span class="verified">
-                <svg viewBox="0 0 32 32">
-                    <path class="verified-badge-shape"
-                        d="M16 1.8l3.1 2.1 3.8-.2 1.8 3.4 3.4 1.8-.2 3.8L30 16l-2.1 3.3.2 3.8-3.4 1.8-1.8 3.4-3.8-.2L16 30.2l-3.1-2.1-3.8.2-1.8-3.4-3.4-1.8.2-3.8L2 16l2.1-3.3-.2-3.8 3.4-1.8 1.8-3.4 3.8.2L16 1.8z"/>
-                    <path class="verified-badge-check"
-                        d="M10.4 16.2l3.5 3.5 7.8-8"/>
-                </svg>
-            </span>
-        </div>
-
-        <h1>Xuan Khanh</h1>
-
-        <p class="intro">
-            Welcome to my website!<br>
-            Developer and Modder.
-        </p>
-
-        <div class="typing" id="typing"></div>
+      <p class="scroll-hint">
+        Scroll down to explore ↓
+      </p>
 
     </header>
 
-    <!-- STATS -->
-    <section class="stats">
-        <div class="stat">
-            <h2>345.9K+</h2>
-            <p>Lượt tải</p>
+    <!-- STATISTICS -->
+    <div class="stats">
+
+      <div class="stat">
+        <div class="stat-number">345.9K+</div>
+        <div class="stat-label">Downloads</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number">167K+</div>
+        <div class="stat-label">Visitors</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-number">2026</div>
+        <div class="stat-label">Updated</div>
+      </div>
+
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+
+      <h2 class="section-title">My Projects</h2>
+
+      <p class="section-description">
+        Explore my applications and projects below.
+      </p>
+
+      <div class="cards">
+
+        <!-- DELTA -->
+        <div class="card">
+          <img src="./roblox%20icon%20.png" alt="Roblox icon">
+
+          <h3>DELTA</h3>
+
+          <p>Delta application</p>
+
+          <a
+            class="btn"
+            href="https://ipas.cc/vbb66g"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tải tại đây
+          </a>
         </div>
 
-        <div class="stat">
-            <h2>167K+</h2>
-            <p>Lượt truy cập</p>
+        <!-- AVO ESP -->
+        <div class="card">
+          <img src="./lq%20ios%20.png" alt="AVO ESP">
+
+          <h3>AVO ESP</h3>
+
+          <p>Ứng dụng đang được cập nhật.</p>
+
+          <span class="btn disabled">
+            Đang cập nhật
+          </span>
         </div>
 
-        <div class="stat">
-            <h2>2026</h2>
-            <p>Cập nhật</p>
+        <!-- AOV MOD -->
+        <div class="card">
+          <img src="./lq%20ios%20.png" alt="AOV MOD">
+
+          <h3>AOV MOD</h3>
+
+          <p>Ứng dụng đang được cập nhật.</p>
+
+          <span class="btn disabled">
+            Đang cập nhật
+          </span>
         </div>
-    </section>
 
-    <!-- GAMES -->
-    <section>
-        <h2 class="section-title"><span>✦</span> Games & Apps</h2>
+        <!-- AOV MAP +MOD -->
+        <div class="card">
+          <img src="./lq%20ios%20.png" alt="AOV MAP +MOD">
 
-        <div class="game-list">
+          <h3>AOV MAP +MOD</h3>
 
-            <div class="game-card">
-                <img src="./roblox.png" alt="Roblox">
-                <div class="game-info">
-                    <h3>DELTA</h3>
-                    <p>Ứng dụng iOS</p>
-                    <button class="game-button" onclick="showNotice()">
-                        Xem thông tin
-                    </button>
-                </div>
-            </div>
+          <p>Ứng dụng đang được cập nhật.</p>
 
-            <div class="game-card">
-                <img src="./lq%20ios%20.png" alt="Liên Quân">
-                <div class="game-info">
-                    <h3>AVO ESP</h3>
-                    <p>Đang cập nhật</p>
-                    <button class="game-button" disabled>Đang cập nhật</button>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <img src="./lq%20ios%20.png" alt="Liên Quân">
-                <div class="game-info">
-                    <h3>LIÊN QUÂN MOD</h3>
-                    <p>Đang cập nhật</p>
-                    <button class="game-button" disabled>Đang cập nhật</button>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <img src="./lq%20ios%20.png" alt="Liên Quân">
-                <div class="game-info">
-                    <h3>AOV CHEAT</h3>
-                    <p>Đang cập nhật</p>
-                    <button class="game-button" disabled>Đang cập nhật</button>
-                </div>
-            </div>
-
+          <span class="btn disabled">
+            Đang cập nhật
+          </span>
         </div>
+
+      </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="about">
-        <h2>Giới thiệu</h2>
+    <section id="about">
+
+      <h2 class="section-title">About Me</h2>
+
+      <p class="section-description">
+        A little information about my website.
+      </p>
+
+      <div class="about-box">
         Chào mừng bạn đến với tuanlocmod!
         Đây là website chia sẻ các dự án và ứng dụng.
         Cảm ơn bạn đã ghé thăm và ủng hộ website.
+        <br>
+        <strong>Developer and Modder.</strong>
+      </div>
+
     </section>
 
-    <!-- DISCORD -->
-    <section class="discord">
-        <h2>Discord Community</h2>
-        <p>Tham gia cộng đồng tuanlocmod nhé!</p>
-        <a href="https://discord.gg/HuQj36hxhE"
-           target="_blank" rel="noopener">
-            Tham gia Discord
+    <!-- CONTACT -->
+    <section id="contact">
+
+      <h2 class="section-title">Contact</h2>
+
+      <p class="section-description">
+        Connect with me through Discord.
+      </p>
+
+      <div class="contact-box">
+        <p>Tham gia Discord để theo dõi thông tin mới nhất.</p>
+
+        <a
+          class="discord-link"
+          href="https://discord.gg/HuQj36hxhE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join Discord
         </a>
+      </div>
+
     </section>
 
-</div>
+  </div>
 
-<footer>
-    <strong>tuanloc MOD</strong><br>
-    Developer và Modder.<br>
-    Top 1 Hacker Phổ Yên =))<br>
+  <!-- FOOTER -->
+  <footer>
+    <strong>tuanloc MOD</strong>
+    <br>
+    Developer và Modder.
+    <br>
+    Top 1 Phổ Yên =))
+    <br>
     © 2026 tuanloc MOD. Made with ❤️ in Việt Nam
-</footer>
+  </footer>
+
 </div>
 
-<!-- NOTICE -->
-<div id="notice">
-    <div class="notice-box">
-        <h3>Thông báo</h3>
-        <p>Thông tin đang được cập nhật. Vui lòng quay lại sau nhé!</p>
-        <button class="game-button" onclick="closeNotice()">Đóng</button>
-    </div>
-</div>
-
-<!-- MUSIC -->
-<audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
 
 <script>
-/* LOADING 3 GIÂY */
+
+/* LOADING 0% - 100% */
+const loadingScreen = document.getElementById("loading");
+const loadingProgress = document.getElementById("loading-progress");
+const loadingPercent = document.getElementById("loading-percent");
+const mainPage = document.getElementById("main");
+
 let progress = 0;
-const progressText = document.getElementById("progress");
 
 const loadingTimer = setInterval(() => {
-    progress++;
-    progressText.textContent = progress + "%";
 
-    if (progress >= 100) {
-        clearInterval(loadingTimer);
+  progress++;
 
-        setTimeout(() => {
-            document.getElementById("loader").classList.add("hide");
-            document.getElementById("main").classList.add("show");
-        }, 150);
-    }
-}, 30);
+  loadingProgress.style.width = progress + "%";
+  loadingPercent.textContent = progress + "%";
 
-/* CLOCK */
-function updateClock() {
-    document.getElementById("clock").textContent =
-        new Date().toLocaleTimeString("vi-VN");
-}
-updateClock();
-setInterval(updateClock, 1000);
+  if (progress >= 100) {
 
-/* TYPING */
+    clearInterval(loadingTimer);
+
+    setTimeout(() => {
+
+      loadingScreen.classList.add("hide");
+      mainPage.classList.add("show");
+
+      setTimeout(() => {
+        loadingScreen.style.display = "none";
+      }, 650);
+
+      startTyping();
+      startMusic();
+
+    }, 350);
+  }
+
+}, 25);
+
+
+/* TYPEWRITER EFFECT */
+const typingElement = document.getElementById("typing-text");
+
 const messages = [
-    "Welcome to Web",
-    "I am Xuan Khanh",
-    "Top 1 Phổ Yên :))",
-    "tuanlocmod",
-    "Welcome to my website",
-    "Scroll down to explore 👇"
+  "Xuan Khanh",
+  "Welcome to my website!",
+  "Developer and Modder.",
+  "Welcome to tuanlocmod!",
+  "Scroll down to explore ↓"
 ];
 
 let messageIndex = 0;
-let charIndex = 0;
+let characterIndex = 0;
 let deleting = false;
 
-function typeEffect() {
-    const element = document.getElementById("typing");
-    const current = messages[messageIndex];
+function startTyping() {
+  typeWriter();
+}
 
-    if (!deleting) {
-        element.textContent = current.substring(0, charIndex + 1);
-        charIndex++;
+function typeWriter() {
 
-        if (charIndex === current.length) {
-            deleting = true;
-            setTimeout(typeEffect, 1300);
-            return;
-        }
-    } else {
-        element.textContent = current.substring(0, charIndex - 1);
-        charIndex--;
+  const currentMessage = messages[messageIndex];
 
-        if (charIndex === 0) {
-            deleting = false;
-            messageIndex = (messageIndex + 1) % messages.length;
-        }
+  if (!deleting) {
+
+    typingElement.textContent =
+      currentMessage.substring(0, characterIndex + 1);
+
+    characterIndex++;
+
+    if (characterIndex === currentMessage.length) {
+
+      deleting = true;
+
+      setTimeout(typeWriter, 2000);
+      return;
     }
 
-    setTimeout(typeEffect, deleting ? 45 : 85);
+    setTimeout(typeWriter, 100);
+
+  } else {
+
+    typingElement.textContent =
+      currentMessage.substring(0, characterIndex - 1);
+
+    characterIndex--;
+
+    if (characterIndex === 0) {
+
+      deleting = false;
+
+      messageIndex =
+        (messageIndex + 1) % messages.length;
+
+      setTimeout(typeWriter, 350);
+      return;
+    }
+
+    setTimeout(typeWriter, 45);
+  }
 }
 
-/* NOTICE */
-function showNotice() {
-    document.getElementById("notice").style.display = "flex";
+
+/* DIGITAL CLOCK */
+function updateClock() {
+
+  const now = new Date();
+
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const seconds = String(now.getSeconds()).padStart(2, "0");
+
+  document.getElementById("clock").textContent =
+    hours + ":" + minutes + ":" + seconds;
 }
 
-function closeNotice() {
-    document.getElementById("notice").style.display = "none";
-}
+updateClock();
+setInterval(updateClock, 1000);
 
-typeEffect();
 
-/* MUSIC */
+/* BACKGROUND MUSIC */
 const bgMusic = document.getElementById("bgMusic");
-bgMusic.volume = 0.35;
+
+bgMusic.volume = 0.4;
 
 function startMusic() {
-    bgMusic.play().catch(() => {});
-    document.removeEventListener("pointerdown", startMusic);
-    document.removeEventListener("keydown", startMusic);
+
+  setTimeout(() => {
+
+    bgMusic.play().catch(() => {
+      // Trình duyệt có thể chặn tự phát nhạc.
+    });
+
+  }, 2000);
 }
 
-document.addEventListener("pointerdown", startMusic);
-document.addEventListener("keydown", startMusic);
+function retryMusic() {
+
+  if (bgMusic.paused) {
+    bgMusic.play().catch(() => {});
+  }
+}
+
+document.addEventListener("pointerdown", retryMusic, { once: true });
+document.addEventListener("keydown", retryMusic, { once: true });
+
 </script>
 
 </body>
 </html>
+```
